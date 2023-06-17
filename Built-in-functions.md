@@ -74,3 +74,39 @@ __registerOnDisable(function()
     print('Noooooo, they are killing me!')
 end)
 ```
+
+# Base functions from base.lua
+Lulbaite evaluates its internal `base.lua` script on every reload.
+The file contains some basic bindings and functions:
+
+**Lulbaite: Base bound classes**
+```lua
+System = luajava.bindClass('java.lang.System')
+
+Bukkit = luajava.bindClass('org.bukkit.Bukkit')
+Server = Bukkit:getServer()
+PluginManager = Bukkit:getPluginManager()
+
+File = luajava.bindClass('java.io.File')
+Material = luajava.bindClass('org.bukkit.Material')
+Particle = luajava.bindClass('org.bukkit.Particle')
+Sound = luajava.bindClass('org.bukkit.Sound')
+
+plugin = PluginManager:getPlugin('Lulbaite')
+logger = plugin:getLogger()
+Util = plugin:getUtil()
+```
+ 
+## Utility functions
+
+| Function | Description |
+| -------- | ----------- |
+| `size(T)` | Counts any countable table or list |
+| `string.starts(str, startStr)` | Tests if a string `str` starts with the string `startStr` |
+| `string.split(str, separator)` | Splits a string into parts using `separator` as the separator |
+
+### ...and more to come!
+We use Lulbaite ourselves at [Xeno](https://xeno.fi/).
+Thus, we add features when we need them.
+Feel free to suggest new features,
+or to add pull requests if you come up with something awesome!
